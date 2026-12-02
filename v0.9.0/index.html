@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>MailCraft</title>
+  
+<script type="module">
+import init, * as bindings from './mailcraft-web-5810dc91a688c24e.js';
+const wasm = await init({ module_or_path: './mailcraft-web-5810dc91a688c24e_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  <style>
+    :root { color-scheme: light dark; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #e6e6e6; }
+    #mailcraft_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #mailcraft_loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #555; font: 14px system-ui, sans-serif; pointer-events: none; }
+    /* Before the app paints: the page already follows the system's light or dark appearance. */
+    @media (prefers-color-scheme: dark) {
+      html, body { background: #1f1f1f; }
+      #mailcraft_loading { color: #aaa; }
+    }
+  </style>
+<link rel="modulepreload" href="./mailcraft-web-5810dc91a688c24e.js" crossorigin="anonymous" integrity="sha384-B+N10M9B+EGvCCcXHVAjm7SshEbA03BZlnl9Ss0Dr3akMwMsnXpjjsyzuFXDzic9"><link rel="preload" href="./mailcraft-web-5810dc91a688c24e_bg.wasm" crossorigin="anonymous" integrity="sha384-5aOOLeGffDUI6BeUDk1k4dt2OmngPgNmOG1p9Z3BgWuRp8aR4hmfLzL+64NxVo2M" as="fetch" type="application/wasm"></head>
+<body>
+  <canvas id="mailcraft_canvas"></canvas>
+  <div id="mailcraft_loading">Loading MailCraft&hellip;</div>
+</body>
+</html>
